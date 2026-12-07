@@ -2,7 +2,7 @@
 const kAppRole = 'client';
 
 /// Branding shown on the splash, onboarding and login screens.
-const kAppName = 'Buildora Insight';
-const kBrandName = 'Buildora';
+const kAppName = 'Biltora Insight';
+const kBrandName = 'Biltora';
 const kAppSuffix = 'Insight'; // shown after the brand name in the logo
 const kAppTagline = 'Your build, every day';

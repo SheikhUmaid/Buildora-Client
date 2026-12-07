@@ -42,7 +42,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             children: [
               Row(
                 children: [
-                  const BuildoraLogo(size: 22),
+                  const BiltoraLogo(size: 22),
                   const Spacer(),
                   const NotificationBell(),
                   const SizedBox(width: 8),
@@ -159,7 +159,7 @@ class _JoinProjectScreenState extends ConsumerState<JoinProjectScreen> {
             const SizedBox(height: 4),
             const Text('Join your project', style: TextStyle(fontSize: 30, fontWeight: FontWeight.w500, letterSpacing: -0.6)),
             const SizedBox(height: 8),
-            const Text('Your contractor shares a 6-character code from the Buildora On-site app.', style: AppText.muted),
+            const Text('Your contractor shares a 6-character code from the Biltora On-site app.', style: AppText.muted),
             const SizedBox(height: 32),
             TextField(
               controller: _code,

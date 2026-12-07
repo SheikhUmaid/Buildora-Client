@@ -1,6 +1,6 @@
-import 'package:buildora_client/main.dart';
-import 'package:buildora_client/models/models.dart';
-import 'package:buildora_client/providers/auth.dart';
+import 'package:biltora_client/main.dart';
+import 'package:biltora_client/models/models.dart';
+import 'package:biltora_client/providers/auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -23,7 +23,7 @@ Future<void> _launch(WidgetTester tester) async {
       authProvider.overrideWith(_SignedOut.new),
       onboardingSeenProvider.overrideWith(_FirstLaunch.new),
     ],
-    child: const BuildoraClientApp(),
+    child: const BiltoraClientApp(),
   ));
   // Splash has a spinner, so pump frames instead of pumpAndSettle.
   for (var i = 0; i < 10; i++) {

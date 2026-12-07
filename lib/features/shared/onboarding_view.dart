@@ -42,7 +42,7 @@ class _OnboardingViewState extends State<OnboardingView> {
               padding: const EdgeInsets.fromLTRB(24, 12, 12, 0),
               child: Row(
                 children: [
-                  const BuildoraLogo(size: 22),
+                  const BiltoraLogo(size: 22),
                   const Spacer(),
                   if (!last) TextButton(onPressed: widget.onDone, child: const Text('Skip', style: TextStyle(color: AppColors.textMuted))),
                 ],

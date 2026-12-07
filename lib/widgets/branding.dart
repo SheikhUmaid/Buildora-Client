@@ -5,9 +5,9 @@ import '../app_role.dart';
 import '../core/theme.dart';
 import 'common.dart';
 
-/// Brand mark + "Buildora" wordmark (+ optional badge such as "PRO").
-class BuildoraLogo extends StatelessWidget {
-  const BuildoraLogo({super.key, this.size = 28, this.light = false});
+/// Brand mark + "Biltora" wordmark (+ optional badge such as "PRO").
+class BiltoraLogo extends StatelessWidget {
+  const BiltoraLogo({super.key, this.size = 28, this.light = false});
   final double size; // height of the mark
   final bool light; // white wordmark for dark backgrounds
 
@@ -26,7 +26,7 @@ class BuildoraLogo extends StatelessWidget {
   }
 }
 
-/// "Buildora Insight" / "Buildora On-site": brand name in bold, app suffix in orange.
+/// "Biltora Insight" / "Biltora On-site": brand name in bold, app suffix in orange.
 class BrandWordmark extends StatelessWidget {
   const BrandWordmark({super.key, this.fontSize = 22, this.color = AppColors.text});
   final double fontSize;
@@ -81,7 +81,7 @@ class _BrandSplashState extends State<BrandSplash> with SingleTickerProviderStat
               opacity: fade,
               child: const Column(
                 children: [
-                  BuildoraLogoText(),
+                  BiltoraLogoText(),
                   SizedBox(height: 8),
                   Text(kAppTagline, style: TextStyle(fontSize: 15, color: AppColors.textMuted)),
                 ],
@@ -101,14 +101,14 @@ class _BrandSplashState extends State<BrandSplash> with SingleTickerProviderStat
 }
 
 /// Wordmark only (used under the big mark on the splash).
-class BuildoraLogoText extends StatelessWidget {
-  const BuildoraLogoText({super.key, this.fontSize = 34});
+class BiltoraLogoText extends StatelessWidget {
+  const BiltoraLogoText({super.key, this.fontSize = 34});
   final double fontSize;
   @override
   Widget build(BuildContext context) => BrandWordmark(fontSize: fontSize);
 }
 
-/// "Buildora · v1.0.0 (1)" footer for the profile screens.
+/// "Biltora · v1.0.0 (1)" footer for the profile screens.
 class AppVersionText extends StatelessWidget {
   const AppVersionText({super.key});
 
@@ -120,7 +120,7 @@ class AppVersionText extends StatelessWidget {
         final info = snap.data;
         return Column(
           children: [
-            const Opacity(opacity: 0.5, child: BuildoraLogo(size: 16)),
+            const Opacity(opacity: 0.5, child: BiltoraLogo(size: 16)),
             const SizedBox(height: 6),
             Text(info == null ? '' : 'Version ${info.version} (${info.buildNumber})', style: AppText.small),
           ],

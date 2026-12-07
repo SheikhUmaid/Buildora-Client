@@ -62,7 +62,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
           children: [
-            const Center(child: BuildoraLogo(size: 26)),
+            const Center(child: BiltoraLogo(size: 26)),
             const SizedBox(height: 28),
             PillTabs(tabs: const ['Log in', 'Sign up'], index: _tab, onChanged: (i) => setState(() => _tab = i)),
             const SizedBox(height: 32),

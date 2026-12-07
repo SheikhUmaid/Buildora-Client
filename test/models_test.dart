@@ -1,5 +1,5 @@
-import 'package:buildora_client/core/format.dart';
-import 'package:buildora_client/models/models.dart';
+import 'package:biltora_client/core/format.dart';
+import 'package:biltora_client/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

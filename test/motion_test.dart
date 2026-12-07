@@ -1,5 +1,5 @@
-import 'package:buildora_client/core/theme.dart';
-import 'package:buildora_client/widgets/common.dart';
+import 'package:biltora_client/core/theme.dart';
+import 'package:biltora_client/widgets/common.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

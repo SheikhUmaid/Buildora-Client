@@ -9,11 +9,11 @@ import 'router.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent));
-  runApp(const ProviderScope(child: BuildoraClientApp()));
+  runApp(const ProviderScope(child: BiltoraClientApp()));
 }
 
-class BuildoraClientApp extends ConsumerWidget {
-  const BuildoraClientApp({super.key});
+class BiltoraClientApp extends ConsumerWidget {
+  const BiltoraClientApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
