@@ -489,6 +489,39 @@ class ProgressRow extends StatelessWidget {
   }
 }
 
+// ------------------------------------------------------------------ Read-only projects
+
+/// Shown on projects where nothing new can be added. Neutral wording: never mentions payment.
+class ReadOnlyBanner extends StatelessWidget {
+  const ReadOnlyBanner({super.key, required this.message});
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: AppColors.border)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.lock_outline, size: 20, color: AppColors.textMuted),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text('Read-only', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
+                const SizedBox(height: 2),
+                Text(message, style: AppText.small),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 // ------------------------------------------------------------------ Containers & rows
 
 class SurfaceCard extends StatelessWidget {

@@ -3,6 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../app_role.dart';
 import '../core/api.dart';
+import '../core/push.dart';
 import '../models/models.dart';
 
 final apiProvider = Provider<ApiClient>((ref) => ApiClient());
@@ -87,6 +88,8 @@ class AuthNotifier extends AsyncNotifier<AppUser?> {
   }
 
   Future<void> logout() async {
+    // Stop push notifications for this account on this phone before the session ends.
+    await ref.read(pushControllerProvider).unregister();
     await _api.setToken(null);
     state = const AsyncData(null);
   }

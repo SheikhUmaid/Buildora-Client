@@ -107,7 +107,9 @@ class _Content extends ConsumerWidget {
                   ),
                 ),
               const SizedBox(height: 4),
-              AppButton(label: 'Message Contractor', alignStart: true, trailingArrow: true, onPressed: () => showNeedSheet(context, ref, u)),
+              // Hidden while the project is read-only (nothing new can be sent).
+              if (ref.watch(projectDetailProvider(u.projectId)).value?.project.readOnly != true)
+                AppButton(label: 'Message Contractor', alignStart: true, trailingArrow: true, onPressed: () => showNeedSheet(context, ref, u)),
             ],
           ),
         ),

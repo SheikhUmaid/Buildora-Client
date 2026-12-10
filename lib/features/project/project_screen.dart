@@ -77,6 +77,10 @@ class _Body extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
       children: [
+        if (p.readOnly) ...[
+          const ReadOnlyBanner(message: 'This project is read-only for now. You can still view every update, photo and request.'),
+          const SizedBox(height: 14),
+        ],
         PhotoCarousel(photos: photos, height: 230, showArrows: photos.length > 1, heroTag: HeroTags.project(p.id)),
         const SizedBox(height: 20),
         Text(p.name, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w500)),
@@ -135,7 +139,7 @@ class _Body extends ConsumerWidget {
             ],
           ),
         ),
-        if (p.isCompleted) ...[
+        if (p.isCompleted && !p.readOnly) ...[
           const SizedBox(height: 12),
           _RateCard(project: p),
         ],

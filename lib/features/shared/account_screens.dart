@@ -295,6 +295,7 @@ class NotificationsScreen extends ConsumerWidget {
         'project.status' => Icons.flag_outlined,
         'project.joined' => Icons.person_add_alt,
         'project.feedback' => Icons.star_outline,
+        'account.plan' => Icons.event_note_outlined,
         _ => Icons.notifications_none,
       };
 

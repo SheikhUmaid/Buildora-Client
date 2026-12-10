@@ -138,6 +138,7 @@ class Project {
     this.photosCount = 0,
     this.peakLaborers = 0,
     this.openRequests = 0,
+    this.readOnly = false,
     this.engineerId = '',
     this.engineer,
     this.clients = const [],
@@ -163,6 +164,8 @@ class Project {
   final int photosCount;
   final int peakLaborers;
   final int openRequests;
+  /// Nothing new can be added (the engineer's account is over its project limit).
+  final bool readOnly;
   final String engineerId;
   final AppUser? engineer;
   final List<AppUser> clients;
@@ -200,6 +203,7 @@ class Project {
         photosCount: _int(j['photosCount']),
         peakLaborers: _int(j['peakLaborers']),
         openRequests: _int(j['openRequests']),
+        readOnly: j['readOnly'] == true,
         engineerId: _refId(j['engineer']),
         engineer: _obj(j['engineer'], AppUser.fromJson),
         clients: (j['clients'] as List? ?? []).whereType<Map>().map((e) => AppUser.fromJson(Map<String, dynamic>.from(e))).toList(),
