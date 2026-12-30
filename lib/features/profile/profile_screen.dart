@@ -44,6 +44,7 @@ class ProfileScreen extends ConsumerWidget {
               ),
             ),
             ActionTile(icon: Icons.group_add_outlined, label: 'Join a project', onTap: () => context.push('/join')),
+            ActionTile(icon: Icons.privacy_tip_outlined, label: 'Privacy policy', onTap: () => context.push('/privacy')),
             ActionTile(
               icon: Icons.logout,
               label: 'Logout',

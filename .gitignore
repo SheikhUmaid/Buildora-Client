@@ -36,6 +36,20 @@ migrate_working_dir/
 # Symbolication related
 app.*.symbols
 
+# Local Android signing credentials, including keys kept outside android/.
+key.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+*.env
+.env.*
+!.env.example
+firebase-service-account*.json
+*-firebase-adminsdk-*.json
+
 # Obfuscation related
 app.*.map.json
 

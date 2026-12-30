@@ -1,4 +1,3 @@
-import java.io.FileInputStream
 import java.util.Properties
 
 plugins {
@@ -7,12 +6,35 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-// Release signing: create android/key.properties (see android/key.properties.example).
-// Without it, release builds fall back to the debug key so `flutter run --release` still works.
-val keystoreProperties = Properties()
+// Codemagic supplies the upload key at build time. Local builds use key.properties.
 val keystorePropertiesFile = rootProject.file("key.properties")
-if (keystorePropertiesFile.exists()) {
-    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+val keystoreProperties = Properties().apply {
+    val ciStore = System.getenv("CM_KEYSTORE_PATH")
+    if (!ciStore.isNullOrBlank()) {
+        setProperty("storeFile", ciStore)
+        setProperty("storeType", "PKCS12")
+        setProperty("storePassword", System.getenv("CM_KEYSTORE_PASSWORD").orEmpty())
+        setProperty("keyAlias", System.getenv("CM_KEY_ALIAS").orEmpty())
+        setProperty("keyPassword", System.getenv("CM_KEY_PASSWORD").orEmpty())
+    } else if (keystorePropertiesFile.isFile) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
+}
+val uploadStore = keystoreProperties.getProperty("storeFile")?.takeIf { it.isNotBlank() }?.let { file(it) }
+val uploadAlias = keystoreProperties.getProperty("keyAlias")
+val signingIssue = when {
+    keystoreProperties.isEmpty() -> "Configure Codemagic signing or android/key.properties for release builds."
+    uploadStore?.isFile != true -> "Release signing requires an existing upload keystore."
+    uploadStore.name.equals("debug.keystore", ignoreCase = true) ||
+        uploadAlias.equals("androiddebugkey", ignoreCase = true) -> "Debug keys cannot sign a release."
+    uploadAlias.isNullOrBlank() || keystoreProperties.getProperty("storePassword").isNullOrBlank() ||
+        keystoreProperties.getProperty("keyPassword").isNullOrBlank() -> "Incomplete release signing credentials."
+    else -> null
+}
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    if (signingIssue != null) {
+        doFirst { throw GradleException(signingIssue) }
+    }
 }
 
 android {
@@ -43,22 +65,17 @@ android {
 
     signingConfigs {
         create("release") {
-            if (keystorePropertiesFile.exists()) {
-                keyAlias = keystoreProperties["keyAlias"] as String
-                keyPassword = keystoreProperties["keyPassword"] as String
-                storeFile = file(keystoreProperties["storeFile"] as String)
-                storePassword = keystoreProperties["storePassword"] as String
-            }
+            keyAlias = uploadAlias
+            keyPassword = keystoreProperties.getProperty("keyPassword")
+            storeFile = uploadStore
+            keystoreProperties.getProperty("storeType")?.let { storeType = it }
+            storePassword = keystoreProperties.getProperty("storePassword")
         }
     }
 
     buildTypes {
         release {
-            signingConfig = if (keystorePropertiesFile.exists()) {
-                signingConfigs.getByName("release")
-            } else {
-                signingConfigs.getByName("debug")
-            }
+            signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

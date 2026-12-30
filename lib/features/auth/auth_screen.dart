@@ -83,6 +83,7 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                 ),
               ),
             ),
+            TextButton(onPressed: () => context.push('/privacy'), child: const Text('Privacy policy')),
           ],
         ),
       ),

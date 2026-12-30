@@ -10,6 +10,7 @@ import 'features/project/project_screen.dart';
 import 'features/requests/requests_screen.dart';
 import 'features/shared/account_screens.dart';
 import 'features/shared/onboarding_view.dart';
+import 'features/shared/privacy_screen.dart';
 import 'features/updates/update_detail_screen.dart';
 import 'features/updates/updates_screen.dart';
 import 'providers/auth.dart';
@@ -38,6 +39,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       final auth = ref.read(authProvider);
       final seen = ref.read(onboardingSeenProvider);
       final loc = state.matchedLocation;
+      if (loc == '/privacy' || loc == '/delete-account') return null;
       if (auth.isLoading || seen.isLoading) return loc == '/splash' ? null : '/splash';
 
       final loggedIn = auth.value != null;
@@ -52,6 +54,8 @@ final routerProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(path: '/splash', builder: (_, _) => const _Splash()),
+      GoRoute(path: '/privacy', builder: (_, _) => const PrivacyScreen()),
+      GoRoute(path: '/delete-account', builder: (_, _) => const PrivacyScreen(deletion: true)),
       GoRoute(path: '/onboarding', builder: (_, _) => const _Onboarding()),
       GoRoute(path: '/login', builder: (_, _) => const AuthScreen()),
       GoRoute(path: '/signup', builder: (_, _) => const AuthScreen(signup: true)),

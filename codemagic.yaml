@@ -1,0 +1,63 @@
+workflows:
+  insight-checks:
+    name: Biltora Insight checks
+    instance_type: mac_mini_m2
+    environment:
+      flutter: &flutter_version 3.50.0
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+      cancel_previous_builds: true
+    scripts:
+      - &dependencies
+        name: Install locked dependencies
+        script: flutter pub get --enforce-lockfile
+      - &analyze
+        name: Analyze Flutter code
+        script: flutter analyze --no-pub
+      - &tests
+        name: Run Flutter tests
+        script: flutter test --no-pub --reporter expanded
+
+  # Start manually from a trusted commit. Add Insight's existing upload.p12
+  # under Team settings > Code signing identities > Android keystores first.
+  insight-android-release:
+    name: Biltora Insight signed Android release
+    instance_type: mac_mini_m2
+    environment:
+      flutter: *flutter_version
+      java: 21
+      android_signing:
+        - biltora_insight_upload
+      vars:
+        API_URL: https://api.biltora.com
+        UPLOAD_CERT_SHA256: "69488753ba3a924543d6729f4a1cb01b9ef03e04af97bdac91a8dfe17cbf3db2"
+    scripts:
+      - *dependencies
+      - *analyze
+      - *tests
+      - name: Install Android SDK packages
+        script: sdkmanager "platforms;android-37.0" "build-tools;36.0.0"
+      - name: Build the app bundle and APK with the version from pubspec.yaml
+        script: |
+          set -eu
+          flutter build appbundle --release --no-pub --dart-define="API_URL=$API_URL"
+          flutter build apk --release --no-pub --dart-define="API_URL=$API_URL"
+      - name: Verify both signatures and the Insight upload certificate
+        script: |
+          #!/usr/bin/env bash
+          set -euo pipefail
+          aab=build/app/outputs/bundle/release/app-release.aab
+          apk=build/app/outputs/flutter-apk/app-release.apk
+          jarsigner -verify "$aab"
+          keytool -printcert -jarfile "$aab" | tr -d ':' | grep -iF "$UPLOAD_CERT_SHA256"
+          "$ANDROID_SDK_ROOT/build-tools/36.0.0/apksigner" verify --print-certs "$apk" |
+            grep -iF "$UPLOAD_CERT_SHA256"
+    artifacts:
+      - build/app/outputs/bundle/release/app-release.aab
+      - build/app/outputs/flutter-apk/app-release.apk
+      - build/app/outputs/mapping/release/mapping.txt
